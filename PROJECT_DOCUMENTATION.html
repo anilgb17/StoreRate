@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StoreRate – Project Documentation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 13px;
+            color: #1a1a2e;
+            background: #fff;
+            line-height: 1.7;
+        }
+
+        .cover {
+            page-break-after: always;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .cover h1 {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .cover .star {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .cover p {
+            font-size: 18px;
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 8px auto;
+        }
+
+        .cover .meta {
+            margin-top: 40px;
+            font-size: 14px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+        }
+
+        .cover .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 4px 14px;
+            margin: 4px;
+            font-size: 12px;
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 50px;
+        }
+
+        h1.section-heading {
+            font-size: 26px;
+            color: #0f3460;
+            border-bottom: 3px solid #e94560;
+            padding-bottom: 8px;
+            margin: 40px 0 20px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #16213e;
+            margin: 28px 0 12px;
+        }
+
+        h3 {
+            font-size: 15px;
+            color: #0f3460;
+            margin: 18px 0 8px;
+        }
+
+        p {
+            margin-bottom: 10px;
+        }
+
+        ul,
+        ol {
+            padding-left: 22px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 12px;
+        }
+
+        th {
+            background: #0f3460;
+            color: #fff;
+            padding: 9px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8f9ff;
+        }
+
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 11.5px;
+            color: #c0392b;
+        }
+
+        pre {
+            background: #1a1a2e;
+            color: #a8dadc;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 11.5px;
+            margin: 12px 0;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        pre .comment {
+            color: #6c8ebf;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        .badge-admin {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-owner {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-user {
+            background: #d1e7dd;
+            color: #155724;
+        }
+
+        .badge-ok {
+            background: #d1e7dd;
+            color: #155724;
+        }
+
+        .info-box {
+            background: #e8f4fd;
+            border-left: 4px solid #0f3460;
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 14px 0;
+        }
+
+        .warn-box {
+            background: #fff8e1;
+            border-left: 4px solid #e6a817;
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 14px 0;
+        }
+
+        .folder {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            background: #1a1a2e;
+            color: #a8dadc;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 12px 0;
+            line-height: 1.8;
+        }
+
+        .folder .dir {
+            color: #e94560;
+        }
+
+        .folder .file {
+            color: #a8dadc;
+        }
+
+        .folder .comment {
+            color: #6c8ebf;
+        }
+
+        .role-card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 10px 0;
+        }
+
+        .role-card h3 {
+            margin-top: 0;
+        }
+
+        .toc {
+            background: #f8f9ff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+
+        .toc a {
+            color: #0f3460;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .toc li {
+            margin-bottom: 6px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 12px 0;
+        }
+
+        .card-sm {
+            background: #f8f9ff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 14px 18px;
+        }
+
+        .card-sm h4 {
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #0f3460;
+        }
+
+        @media print {
+            .cover {
+                height: 100vh;
+            }
+
+            .wrap {
+                padding: 30px 40px;
+            }
+
+            pre {
+                font-size: 10.5px;
+            }
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- COVER PAGE -->
+    <div class="cover">
+        <div class="star">⭐</div>
+        <h1>StoreRate</h1>
+        <p>Full-Stack Store Rating Web Application</p>
+        <p style="font-size:14px; opacity:0.7; margin-top:6px;">FullStack Intern Coding Challenge</p>
+        <div style="margin-top:30px;">
+            <span class="badge">React.js</span>
+            <span class="badge">Express.js</span>
+            <span class="badge">Sequelize ORM</span>
+            <span class="badge">JWT Auth</span>
+            <span class="badge">Role-Based Access</span>
+        </div>
+        <div class="meta">
+            <p><strong>Date:</strong> February 2026</p>
+            <p><strong>Tech Stack:</strong> React · Node.js · Express · Sequelize · SQLite/MySQL</p>
+        </div>
+    </div>
+
+    <!-- DOCUMENT BODY -->
+    <div class="wrap">
+
+        <!-- TABLE OF CONTENTS -->
+        <h1 class="section-heading" id="toc">Table of Contents</h1>
+        <div class="toc">
+            <ol>
+                <li><a href="#overview">Project Overview</a></li>
+                <li><a href="#tech">Tech Stack</a></li>
+                <li><a href="#structure">Project Structure</a></li>
+                <li><a href="#roles">User Roles &amp; Functionalities</a></li>
+                <li><a href="#db">Database Schema</a></li>
+                <li><a href="#api">API Endpoints</a></li>
+                <li><a href="#validation">Form Validations</a></li>
+                <li><a href="#auth">Authentication &amp; Security</a></li>
+                <li><a href="#setup">Setup &amp; Running the App</a></li>
+                <li><a href="#env">Environment Variables</a></li>
+                <li><a href="#pages">Frontend Pages</a></li>
+                <li><a href="#flow">User Flow Diagrams</a></li>
+            </ol>
+        </div>
+
+        <!-- 1. OVERVIEW -->
+        <h1 class="section-heading" id="overview">1. Project Overview</h1>
+        <p>
+            <strong>StoreRate</strong> is a full-stack web application that allows users to submit ratings for stores
+            registered on the platform. Ratings range from 1 to 5 stars. The application implements a single login
+            system with role-based access control supporting three distinct user types.
+        </p>
+        <div class="info-box">
+            <strong>Live URLs (Local Dev):</strong><br />
+            Frontend: <code>http://localhost:5173</code><br />
+            Backend API: <code>http://localhost:5000/api</code>
+        </div>
+        <div class="info-box">
+            <strong>Default Admin Account (auto-created on first run):</strong><br />
+            Email: <code>admin@storerating.com</code> &nbsp;|&nbsp; Password: <code>Admin@1234</code>
+        </div>
+
+        <!-- 2. TECH STACK -->
+        <h1 class="section-heading" id="tech">2. Tech Stack</h1>
+        <div class="grid-2">
+            <div class="card-sm">
+                <h4>🖥️ Frontend</h4>
+                <ul>
+                    <li><strong>React.js</strong> — UI framework</li>
+                    <li><strong>Vite</strong> — Build tool &amp; dev server</li>
+                    <li><strong>React Router DOM</strong> — Client-side routing</li>
+                    <li><strong>Axios</strong> — HTTP client with interceptors</li>
+                    <li><strong>Context API</strong> — Auth state management</li>
+                    <li><strong>Vanilla CSS</strong> — Dark theme styling</li>
+                </ul>
+            </div>
+            <div class="card-sm">
+                <h4>⚙️ Backend</h4>
+                <ul>
+                    <li><strong>Node.js</strong> — Runtime</li>
+                    <li><strong>Express.js</strong> — Web framework</li>
+                    <li><strong>Sequelize ORM</strong> — Database abstraction</li>
+                    <li><strong>SQLite / MySQL</strong> — Database</li>
+                    <li><strong>JWT</strong> — Stateless authentication</li>
+                    <li><strong>bcryptjs</strong> — Password hashing</li>
+                    <li><strong>express-validator</strong> — Input validation</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 3. PROJECT STRUCTURE -->
+        <h1 class="section-heading" id="structure">3. Project Structure</h1>
+        <div class="folder">
+            <span class="dir">StoreRate/</span> <span class="comment"># Root project folder</span>
+            ├── <span class="dir">backend/</span>
+            │ ├── <span class="file">server.js</span> <span class="comment"># Entry point — Express app + DB sync</span>
+            │ ├── <span class="file">.env</span> <span class="comment"># Environment variables</span>
+            │ ├── <span class="file">database.sqlite</span> <span class="comment"># SQLite DB file (auto-created)</span>
+            │ └── <span class="dir">src/</span>
+            │ ├── <span class="dir">config/</span>
+            │ │ └── <span class="file">database.js</span> <span class="comment"># Sequelize connection</span>
+            │ ├── <span class="dir">models/</span>
+            │ │ ├── <span class="file">User.js</span>
+            │ │ ├── <span class="file">Store.js</span>
+            │ │ └── <span class="file">Rating.js</span>
+            │ ├── <span class="dir">middleware/</span>
+            │ │ └── <span class="file">auth.js</span> <span class="comment"># JWT authenticate + authorize</span>
+            │ ├── <span class="dir">controllers/</span>
+            │ │ ├── <span class="file">authController.js</span>
+            │ │ ├── <span class="file">adminController.js</span>
+            │ │ ├── <span class="file">storeController.js</span>
+            │ │ └── <span class="file">ownerController.js</span>
+            │ └── <span class="dir">routes/</span>
+            │ ├── <span class="file">auth.js</span>
+            │ ├── <span class="file">admin.js</span>
+            │ ├── <span class="file">stores.js</span>
+            │ ├── <span class="file">ratings.js</span>
+            │ └── <span class="file">owner.js</span>
+            └── <span class="dir">frontend/</span>
+            ├── <span class="file">index.html</span>
+            ├── <span class="file">vite.config.js</span> <span class="comment"># API proxy → localhost:5000</span>
+            └── <span class="dir">src/</span>
+            ├── <span class="file">main.jsx</span>
+            ├── <span class="file">App.jsx</span> <span class="comment"># Router + protected routes</span>
+            ├── <span class="file">index.css</span>
+            ├── <span class="dir">api/</span>
+            │ └── <span class="file">axios.js</span> <span class="comment"># Axios + JWT interceptors</span>
+            ├── <span class="dir">context/</span>
+            │ └── <span class="file">AuthContext.jsx</span>
+            ├── <span class="dir">components/</span>
+            │ ├── <span class="file">Navbar.jsx</span>
+            │ └── <span class="file">ProtectedRoute.jsx</span>
+            └── <span class="dir">pages/</span>
+            ├── <span class="dir">auth/</span> Login.jsx, Register.jsx
+            ├── <span class="dir">admin/</span> AdminDashboard, AdminUsers, AdminUserDetail, AddUser, AdminStores
+            ├── <span class="dir">user/</span> UserStores.jsx
+            ├── <span class="dir">owner/</span> OwnerDashboard.jsx
+            └── <span class="dir">shared/</span> UpdatePassword.jsx
+        </div>
+
+        <!-- 4. USER ROLES -->
+        <h1 class="section-heading" id="roles">4. User Roles &amp; Functionalities</h1>
+
+        <div class="role-card">
+            <h3>🔴 System Administrator <span class="badge badge-admin">admin</span></h3>
+            <ul>
+                <li>Access a <strong>dashboard</strong> showing: total users, total stores, total submitted ratings</li>
+                <li>View a sortable/filterable list of <strong>all users</strong> (Name, Email, Address, Role)</li>
+                <li>Filter users by Name, Email, Address, Role</li>
+                <li>View <strong>user detail page</strong> showing all info; for Store Owners — also shows their store's
+                    average rating</li>
+                <li>Add new users with any role (admin / user / store_owner)</li>
+                <li>View a sortable/filterable list of <strong>all stores</strong> (Name, Email, Address, Avg Rating)
+                </li>
+                <li>Add new stores and optionally assign them to a Store Owner (via dropdown)</li>
+                <li>Log out</li>
+            </ul>
+        </div>
+
+        <div class="role-card">
+            <h3>🟢 Normal User <span class="badge badge-user">user</span></h3>
+            <ul>
+                <li><strong>Self-register</strong> via signup form (Name, Email, Address, Password)</li>
+                <li>Log in to the platform</li>
+                <li>Update password after login</li>
+                <li>View all registered stores — listing shows: Store Name, Address, Overall Rating, User's own
+                    submitted rating</li>
+                <li>Search stores by Name and Address</li>
+                <li>Sort store listing (Name A→Z, Z→A, Address A→Z, Z→A)</li>
+                <li><strong>Submit a rating</strong> (1–5 stars) for any store</li>
+                <li><strong>Modify</strong> a previously submitted rating</li>
+                <li>Log out</li>
+            </ul>
+        </div>
+
+        <div class="role-card">
+            <h3>🟡 Store Owner <span class="badge badge-owner">store_owner</span></h3>
+            <ul>
+                <li>Log in to the platform (account created by admin)</li>
+                <li>Update password after login</li>
+                <li>View personal <strong>dashboard</strong> showing:
+                    <ul>
+                        <li>Their store's details (name, address)</li>
+                        <li>Average rating of their store</li>
+                        <li>List of all users who submitted ratings — with Name, Email, and Star rating</li>
+                    </ul>
+                </li>
+                <li>Log out</li>
+            </ul>
+        </div>
+
+        <!-- 5. DATABASE SCHEMA -->
+        <div class="page-break"></div>
+        <h1 class="section-heading" id="db">5. Database Schema</h1>
+
+        <h2>Users Table</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Column</th>
+                    <th>Type</th>
+                    <th>Constraints</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>id</code></td>
+                    <td>INTEGER</td>
+                    <td>Primary Key, Auto Increment</td>
+                </tr>
+                <tr>
+                    <td><code>name</code></td>
+                    <td>VARCHAR(60)</td>
+                    <td>NOT NULL, 20–60 chars</td>
+                </tr>
+                <tr>
+                    <td><code>email</code></td>
+                    <td>VARCHAR(255)</td>
+                    <td>NOT NULL, UNIQUE, valid email</td>
+                </tr>
+                <tr>
+                    <td><code>password</code></td>
+                    <td>VARCHAR(255)</td>
+                    <td>NOT NULL, bcrypt hashed</td>
+                </tr>
+                <tr>
+                    <td><code>address</code></td>
+                    <td>VARCHAR(400)</td>
+                    <td>NULLABLE, max 400 chars</td>
+                </tr>
+                <tr>
+                    <td><code>role</code></td>
+                    <td>ENUM</td>
+                    <td>admin / user / store_owner, DEFAULT user</td>
+                </tr>
+                <tr>
+                    <td><code>createdAt</code></td>
+                    <td>DATETIME</td>
+                    <td>Auto-managed by Sequelize</td>
+                </tr>
+                <tr>
+                    <td><code>updatedAt</code></td>
+                    <td>DATETIME</td>
+                    <td>Auto-managed by Sequelize</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Stores Table</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Column</th>
+                    <th>Type</th>
+                    <th>Constraints</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>id</code></td>
+                    <td>INTEGER</td>
+                    <td>Primary Key, Auto Increment</td>
+                </tr>
+                <tr>
+                    <td><code>name</code></td>
+                    <td>VARCHAR(60)</td>
+                    <td>NOT NULL</td>
+                </tr>
+                <tr>
+                    <td><code>email</code></td>
+                    <td>VARCHAR(255)</td>
+                    <td>NOT NULL, valid email</td>
+                </tr>
+                <tr>
+                    <td><code>address</code></td>
+                    <td>VARCHAR(400)</td>
+                    <td>NULLABLE</td>
+                </tr>
+                <tr>
+                    <td><code>owner_id</code></td>
+                    <td>INTEGER</td>
+                    <td>FK → Users(id), NULLABLE</td>
+                </tr>
+                <tr>
+                    <td><code>createdAt</code></td>
+                    <td>DATETIME</td>
+                    <td>Auto-managed</td>
+                </tr>
+                <tr>
+                    <td><code>updatedAt</code></td>
+                    <td>DATETIME</td>
+                    <td>Auto-managed</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Ratings Table</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Column</th>
+                    <th>Type</th>
+                    <th>Constraints</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>id</code></td>
+                    <td>INTEGER</td>
+                    <td>Primary Key, Auto Increment</td>
+                </tr>
+                <tr>
+                    <td><code>user_id</code></td>
+                    <td>INTEGER</td>
+                    <td>FK → Users(id), NOT NULL</td>
+                </tr>
+                <tr>
+                    <td><code>store_id</code></td>
+                    <td>INTEGER</td>
+                    <td>FK → Stores(id), NOT NULL</td>
+                </tr>
+                <tr>
+                    <td><code>rating</code></td>
+                    <td>INTEGER</td>
+                    <td>NOT NULL, 1–5</td>
+                </tr>
+                <tr>
+                    <td><code>createdAt</code></td>
+                    <td>DATETIME</td>
+                    <td>Auto-managed</td>
+                </tr>
+                <tr>
+                    <td><code>updatedAt</code></td>
+                    <td>DATETIME</td>
+                    <td>Auto-managed</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="info-box">
+            <strong>Unique Constraint:</strong> Each user can submit only one rating per store
+            (<code>UNIQUE(user_id, store_id)</code>). Submitting again updates the existing rating (upsert).
+        </div>
+
+        <!-- 6. API ENDPOINTS -->
+        <div class="page-break"></div>
+        <h1 class="section-heading" id="api">6. API Endpoints</h1>
+
+        <h2>Authentication — <code>/api/auth</code></h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Access</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>POST</td>
+                    <td><code>/api/auth/register</code></td>
+                    <td>Public</td>
+                    <td>Register a new normal user</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td><code>/api/auth/login</code></td>
+                    <td>Public</td>
+                    <td>Login, returns JWT token + user info</td>
+                </tr>
+                <tr>
+                    <td>PATCH</td>
+                    <td><code>/api/auth/password</code></td>
+                    <td>Any logged-in user</td>
+                    <td>Update own password</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Admin — <code>/api/admin</code> (admin role only)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GET</td>
+                    <td><code>/api/admin/stats</code></td>
+                    <td>Dashboard stats (total users, stores, ratings)</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td><code>/api/admin/users</code></td>
+                    <td>List users with optional filters &amp; sort</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td><code>/api/admin/users/:id</code></td>
+                    <td>User detail (includes rating for store owners)</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td><code>/api/admin/users</code></td>
+                    <td>Create a new user (any role)</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td><code>/api/admin/stores</code></td>
+                    <td>List stores with optional filters &amp; sort</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td><code>/api/admin/stores</code></td>
+                    <td>Create a new store</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Stores — <code>/api/stores</code> (authenticated)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GET</td>
+                    <td><code>/api/stores</code></td>
+                    <td>List stores with avg rating &amp; user's own rating. Supports <code>?name=</code>,
+                        <code>?address=</code>, <code>?sortBy=</code>, <code>?order=</code>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Ratings — <code>/api/ratings</code> (user role only)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>POST</td>
+                    <td><code>/api/ratings</code></td>
+                    <td>Submit or update rating for a store (1–5). Body: <code>{store_id, rating}</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Store Owner — <code>/api/owner</code> (store_owner role only)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GET</td>
+                    <td><code>/api/owner/dashboard</code></td>
+                    <td>Store details, average rating, list of raters</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 7. VALIDATIONS -->
+        <h1 class="section-heading" id="validation">7. Form Validations</h1>
+        <p>All validations are enforced on <strong>both frontend</strong> (React) and <strong>backend</strong>
+            (express-validator):</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Rule</th>
+                    <th>Error Message</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Name</strong></td>
+                    <td>Min 20 characters, Max 60 characters</td>
+                    <td>"Name must be 20–60 characters"</td>
+                </tr>
+                <tr>
+                    <td><strong>Email</strong></td>
+                    <td>Standard email format (RFC-5322)</td>
+                    <td>"Please provide a valid email"</td>
+                </tr>
+                <tr>
+                    <td><strong>Password</strong></td>
+                    <td>8–16 characters, at least 1 uppercase letter, at least 1 special character</td>
+                    <td>Specific message per rule</td>
+                </tr>
+                <tr>
+                    <td><strong>Address</strong></td>
+                    <td>Max 400 characters</td>
+                    <td>"Address must be at most 400 characters"</td>
+                </tr>
+                <tr>
+                    <td><strong>Rating</strong></td>
+                    <td>Integer 1 to 5</td>
+                    <td>"store_id and rating (1-5) are required"</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 8. AUTH & SECURITY -->
+        <h1 class="section-heading" id="auth">8. Authentication &amp; Security</h1>
+        <div class="grid-2">
+            <div class="card-sm">
+                <h4>🔐 JWT Authentication</h4>
+                <ul>
+                    <li>On login/register, server signs a JWT containing <code>{id, role}</code></li>
+                    <li>Token expires in <strong>7 days</strong></li>
+                    <li>Token stored in <code>localStorage</code></li>
+                    <li>Axios automatically attaches token via request interceptor</li>
+                    <li>On 401 response, user is auto-redirected to login</li>
+                </ul>
+            </div>
+            <div class="card-sm">
+                <h4>🛡️ Role-Based Access Control</h4>
+                <ul>
+                    <li><code>authenticate</code> middleware verifies JWT on protected routes</li>
+                    <li><code>authorize(...roles)</code> middleware checks user role</li>
+                    <li>Frontend <code>ProtectedRoute</code> component prevents unauthorized page access</li>
+                    <li>Admin routes reject non-admin tokens with 403</li>
+                </ul>
+            </div>
+            <div class="card-sm">
+                <h4>🔑 Password Security</h4>
+                <ul>
+                    <li>Passwords hashed with <strong>bcryptjs</strong> (12 salt rounds)</li>
+                    <li>Hashing done in Sequelize model hooks (<code>beforeCreate</code>, <code>beforeUpdate</code>)
+                    </li>
+                    <li>Raw passwords never stored or returned in API responses</li>
+                </ul>
+            </div>
+            <div class="card-sm">
+                <h4>✅ Other Security Practices</h4>
+                <ul>
+                    <li>CORS enabled on Express</li>
+                    <li>SQL injection prevented via Sequelize parameterized queries</li>
+                    <li>Passwords excluded from all API responses (<code>attributes: { exclude: ['password'] }</code>)
+                    </li>
+                    <li>Environment variables for all secrets</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 9. SETUP -->
+        <div class="page-break"></div>
+        <h1 class="section-heading" id="setup">9. Setup &amp; Running the App</h1>
+
+        <h2>Prerequisites</h2>
+        <ul>
+            <li>Node.js v18+</li>
+            <li>npm v9+</li>
+            <li>MySQL 8.0 (optional — SQLite works out of the box)</li>
+        </ul>
+
+        <h2>Step 1 — Install Backend Dependencies</h2>
+        <pre>cd backend
+npm install</pre>
+
+        <h2>Step 2 — Configure Environment</h2>
+        <p>Edit <code>backend/.env</code> with your values (see Section 10).</p>
+
+        <h2>Step 3 — Start the Backend Server</h2>
+        <pre>npm run dev     <span class="comment"># starts on http://localhost:5000</span></pre>
+        <div class="info-box">On first run, Sequelize syncs all tables and automatically creates a default admin user:
+            <code>admin@storerating.com / Admin@1234</code>
+        </div>
+
+        <h2>Step 4 — Install Frontend Dependencies</h2>
+        <pre>cd ../frontend
+npm install</pre>
+
+        <h2>Step 5 — Start the Frontend Dev Server</h2>
+        <pre>npm run dev     <span class="comment"># starts on http://localhost:5173</span></pre>
+
+        <h2>Step 6 — Open the App</h2>
+        <p>Navigate to <code>http://localhost:5173</code> in your browser. Login with the default admin credentials.</p>
+
+        <!-- 10. ENV VARIABLES -->
+        <h1 class="section-heading" id="env">10. Environment Variables (<code>backend/.env</code>)</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Variable</th>
+                    <th>Value</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>PORT</code></td>
+                    <td>5000</td>
+                    <td>Express server port</td>
+                </tr>
+                <tr>
+                    <td><code>DB_HOST</code></td>
+                    <td>localhost</td>
+                    <td>MySQL host (not used for SQLite)</td>
+                </tr>
+                <tr>
+                    <td><code>DB_PORT</code></td>
+                    <td>3306</td>
+                    <td>MySQL port (not used for SQLite)</td>
+                </tr>
+                <tr>
+                    <td><code>DB_USER</code></td>
+                    <td>root</td>
+                    <td>MySQL user</td>
+                </tr>
+                <tr>
+                    <td><code>DB_PASSWORD</code></td>
+                    <td>your_password</td>
+                    <td>MySQL password</td>
+                </tr>
+                <tr>
+                    <td><code>DB_NAME</code></td>
+                    <td>store_ratings</td>
+                    <td>MySQL database name</td>
+                </tr>
+                <tr>
+                    <td><code>JWT_SECRET</code></td>
+                    <td>supersecretkey…</td>
+                    <td>Secret for signing JWT tokens</td>
+                </tr>
+                <tr>
+                    <td><code>JWT_EXPIRES</code></td>
+                    <td>7d</td>
+                    <td>Token expiry duration</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="warn-box">
+            <strong>Note:</strong> The current setup uses <strong>SQLite</strong> (file-based, no credentials needed)
+            for development. To switch to MySQL, update <code>backend/src/config/database.js</code> to use the MySQL
+            dialect and the above env variables.
+        </div>
+
+        <!-- 11. FRONTEND PAGES -->
+        <h1 class="section-heading" id="pages">11. Frontend Pages</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Route</th>
+                    <th>Component</th>
+                    <th>Access</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>/login</code></td>
+                    <td>Login.jsx</td>
+                    <td>Public</td>
+                    <td>Email + password login form</td>
+                </tr>
+                <tr>
+                    <td><code>/register</code></td>
+                    <td>Register.jsx</td>
+                    <td>Public</td>
+                    <td>User signup form (4 fields)</td>
+                </tr>
+                <tr>
+                    <td><code>/admin/dashboard</code></td>
+                    <td>AdminDashboard.jsx</td>
+                    <td>Admin</td>
+                    <td>Stats cards: users, stores, ratings</td>
+                </tr>
+                <tr>
+                    <td><code>/admin/users</code></td>
+                    <td>AdminUsers.jsx</td>
+                    <td>Admin</td>
+                    <td>Sortable/filterable user table</td>
+                </tr>
+                <tr>
+                    <td><code>/admin/users/:id</code></td>
+                    <td>AdminUserDetail.jsx</td>
+                    <td>Admin</td>
+                    <td>Full user detail + rating for owners</td>
+                </tr>
+                <tr>
+                    <td><code>/admin/users/add</code></td>
+                    <td>AddUser.jsx</td>
+                    <td>Admin</td>
+                    <td>Create user with any role</td>
+                </tr>
+                <tr>
+                    <td><code>/admin/stores</code></td>
+                    <td>AdminStores.jsx</td>
+                    <td>Admin</td>
+                    <td>Sortable store table + Add Store form</td>
+                </tr>
+                <tr>
+                    <td><code>/stores</code></td>
+                    <td>UserStores.jsx</td>
+                    <td>User</td>
+                    <td>Store cards with star rating UI</td>
+                </tr>
+                <tr>
+                    <td><code>/owner/dashboard</code></td>
+                    <td>OwnerDashboard.jsx</td>
+                    <td>Store Owner</td>
+                    <td>Store info, avg rating, rater list</td>
+                </tr>
+                <tr>
+                    <td><code>/update-password</code></td>
+                    <td>UpdatePassword.jsx</td>
+                    <td>All roles</td>
+                    <td>Change password form</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 12. FLOW DIAGRAMS -->
+        <h1 class="section-heading" id="flow">12. User Flow Diagrams</h1>
+
+        <h2>Login Flow</h2>
+        <pre>User visits / → Check localStorage for JWT token
+  ├─ Token exists → Decode role → Redirect to role dashboard
+  └─ No token    → Redirect to /login
+
+/login → POST /api/auth/login
+  ├─ Success → Store {token, user} in localStorage → Redirect by role
+  └─ Failure → Show error message</pre>
+
+        <h2>Normal User — Rating Flow</h2>
+        <pre>User visits /stores → GET /api/stores
+  └─ For each store: avgRating + userRating returned
+
+User clicks stars → state: pendingRatings[storeId] = value
+User clicks Submit → POST /api/ratings { store_id, rating }
+  ├─ No existing rating → INSERT new Rating record
+  ├─ Existing rating   → UPDATE existing record (upsert)
+  └─ Response → Refresh store list → Show updated avgRating</pre>
+
+        <h2>Admin — Add Store Flow</h2>
+        <pre>Admin clicks "+ Add Store" panel
+  → Frontend loads store_owner users via GET /api/admin/users?role=store_owner
+  → Admin fills: Store Name, Email, Address, selects Owner from dropdown
+  → POST /api/admin/stores
+    ├─ Validates name, email required
+    ├─ Validates owner_id is an integer and exists as store_owner
+    ├─ Creates store → Returns 201
+    └─ List refreshes automatically</pre>
+
+        <h2>Role-Based Navigation</h2>
+        <pre>admin       → /admin/dashboard, /admin/users, /admin/stores
+user        → /stores, /update-password
+store_owner → /owner/dashboard, /update-password
+(all roles) → Navbar shows Logout button</pre>
+
+        <br />
+        <hr style="border:1px solid #dee2e6; margin: 30px 0;" />
+        <p style="text-align:center; color:#999; font-size:12px;">
+            StoreRate — FullStack Intern Coding Challenge &nbsp;|&nbsp; Generated: February 2026 &nbsp;|&nbsp;
+            Stack: React · Express · Sequelize · JWT
+        </p>
+
+    </div>
+</body>
+
+</html>
